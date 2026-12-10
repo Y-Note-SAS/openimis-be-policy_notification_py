@@ -67,3 +67,15 @@ class NotificationGatewayAbs(ABC):
     @property
     def _gateway_paamg_number_configuration(self):
         return PolicyNotificationConfig.paamg_number
+
+
+# Garde-fou : hors LIVE, aucun SMS ne part vers un vrai numéro.
+# Envoi réel uniquement si POLICY_NOTIFICATION_REAL_SMS=true (à définir sur LIVE seulement) ;
+# sinon le destinataire est remplacé par POLICY_NOTIFICATION_TEST_NUMBER (11111 par défaut).
+import os as _os
+
+
+def destinataire_sms(numero):
+    if _os.environ.get("POLICY_NOTIFICATION_REAL_SMS", "").strip().lower() in ("true", "1", "yes"):
+        return numero
+    return _os.environ.get("POLICY_NOTIFICATION_TEST_NUMBER", "11111")

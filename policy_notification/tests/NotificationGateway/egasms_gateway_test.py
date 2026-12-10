@@ -1,3 +1,5 @@
+import os
+os.environ["POLICY_NOTIFICATION_REAL_SMS"] = "true"  # les tests vérifient le vrai destinataire
 import json
 from datetime import datetime
 from unittest.mock import patch, PropertyMock
