@@ -5,7 +5,7 @@ import requests
 import json
 import hmac
 import hashlib
-from policy_notification.notification_gateways.abstract_sms_gateway import NotificationGatewayAbs, NotificationSendingResult
+from policy_notification.notification_gateways.abstract_sms_gateway import NotificationGatewayAbs, NotificationSendingResult, destinataire_sms
 from policy_notification.notification_gateways.RequestBuilders import BaseSMSBuilder
 from urllib.parse import urlencode, parse_qs
 
@@ -103,7 +103,7 @@ class BulkSMSGateway(NotificationGatewayAbs):
 
             'from': self.get_provider_config_param('SenderId'),
 
-            'phone_number': self.family_number,
+            'phone_number': destinataire_sms(self.family_number),
             'content': self.message_sent
         }
         return urlencode(params)
@@ -121,7 +121,7 @@ class BulkSMSGateway(NotificationGatewayAbs):
     def get_params(self):
         return {
             'from': self.get_provider_config_param('SenderId'),
-            'phone_number': self.family_number,
+            'phone_number': destinataire_sms(self.family_number),
             'content': self.message_sent
         }
         

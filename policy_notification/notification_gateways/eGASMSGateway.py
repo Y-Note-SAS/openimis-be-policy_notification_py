@@ -7,7 +7,7 @@ import hmac
 import hashlib
 
 from policy_notification.notification_gateways.RequestBuilders import BaseSMSBuilder
-from policy_notification.notification_gateways.abstract_sms_gateway import NotificationGatewayAbs, \
+from policy_notification.notification_gateways.abstract_sms_gateway import NotificationGatewayAbs, destinataire_sms, \
     NotificationSendingResult
 
 logger = logging.getLogger(__name__)
@@ -109,7 +109,7 @@ class EGASMSGateway(NotificationGatewayAbs):
             "datetime": self.sending_time.strftime('%Y-%m-%d %H:%M:%S'),
             "sender_id": self.get_provider_config_param('SenderId'),
             "mobile_service_id": self.get_provider_config_param('ServiceId'),
-            "recipients": self.family_number
+            "recipients": destinataire_sms(self.family_number)
         }, separators=(',', ':'))
 
     def _check_success(self, server_response):
